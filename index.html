@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RPS • best of 5 | OOP</title>
+  <link rel="stylesheet" href="deep.css">
+</head>
+<body class="dark-theme">
+  <!-- UI uses BEM naming + semantic layout for clean OOP integration -->
+  <div class="rps-app">
+    <!-- theme toggle - positioned top right, minimalistic -->
+    <div class="theme-toggle">
+      <button class="theme-toggle__btn" id="themeToggleBtn" aria-label="Switch dark/light mode">
+        <span class="theme-toggle__icon">🌙</span>
+        <span class="theme-toggle__text">Dark</span>
+      </button>
+    </div>
+
+    <header class="rps-header">
+      <h1 class="rps-header__title">🪨  PAPERWAR  📄  ✂️</h1>
+      <p class="rps-header__sub">first to 5 — best of 5 mode</p>
+    </header>
+
+    <!-- Scoreboard — live updates via JS -->
+    <div class="scoreboard">
+      <div class="scoreboard__card scoreboard__card--player">
+        <span class="scoreboard__label">👤 YOU</span>
+        <span class="scoreboard__value" id="playerScoreDisplay">0</span>
+      </div>
+      <div class="scoreboard__vs">⚔️</div>
+      <div class="scoreboard__card scoreboard__card--computer">
+        <span class="scoreboard__label">🤖 COM</span>
+        <span class="scoreboard__value" id="computerScoreDisplay">0</span>
+      </div>
+    </div>
+
+    <!-- main arena: hand icons + shake animation container -->
+    <div class="arena">
+      <div class="arena__hand" id="playerHand">🤚</div>
+      <div class="arena__versus">VS</div>
+      <div class="arena__hand" id="computerHand">🤚</div>
+    </div>
+
+    <!-- round result message (win/lose/draw) -->
+    <div class="round-result" id="roundResultMsg">Click a move to start</div>
+
+    <!-- choice buttons — animated, with data attributes -->
+    <div class="choices">
+      <button class="choices__btn" data-choice="rock">🪨<span>Rock</span></button>
+      <button class="choices__btn" data-choice="paper">📄<span>Paper</span></button>
+      <button class="choices__btn" data-choice="scissors">✂️<span>Scissors</span></button>
+    </div>
+
+    <!-- restart / new game button -->
+    <div class="restart-section">
+      <button class="restart-btn" id="newGameBtn">⟳ NEW GAME</button>
+    </div>
+
+    <!-- GAME OVER modal (popup) - hidden by default, triggered via OOP -->
+    <div class="modal-overlay" id="gameOverModal">
+      <div class="modal-card">
+        <h2 class="modal-card__title">🏆 GAME OVER</h2>
+        <p class="modal-card__message" id="modalWinnerMsg">Winner is ...</p>
+        <button class="modal-card__action" id="modalRestartBtn">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="deep.js"></script>
+  <!-- All code follows strict OOP, commented, no global mess. -->
+</body>
+</html>
